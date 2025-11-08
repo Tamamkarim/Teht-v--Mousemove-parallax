@@ -1,0 +1,59 @@
+
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: Georgia, 'Times New Roman', serif; }
+body { background: #000; color: #fff; }
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  background-image: linear-gradient(180deg,#001 0%, #013 40%, #046 100%);
+  background-size: cover;
+  background-position: center center;
+}
+
+
+.layer {
+  position: absolute;
+  pointer-events: none;
+  transform: translate3d(0,0,0);
+  will-change: transform;
+}
+
+
+.layer-1 { width: 14vw; height: 14vw; left: 10vw; top: 8vh; z-index: 4; background: url('kuvat/astronaut (1).png') center/contain no-repeat, transparent; border-radius: 4px; }
+.layer-2 { width: 20vw; height: 20vw; right: 12vw; top: 22vh; z-index: 3; background: url('kuvat/ilu_02.png') center/contain no-repeat, rgba(255,255,255,0.06); border-radius: 6px; }
+.layer-3 { width: 16vw; height: 16vw; left: 40vw; top: 45vh; z-index: 2; background: url('kuvat/ilu_03.png') center/contain no-repeat, rgba(255,255,255,0.04); border-radius: 6px; }
+.layer-4 { width: 24vw; height: 24vw; left: 60vw; top: 60vh; z-index: 1; background: url('kuvat/shuttle.png') center/contain no-repeat, rgba(0,0,0,0.2); border-radius: 8px; }
+
+
+#info {
+  position: absolute;
+  left: 2rem;
+  top: 1.5rem;
+  z-index: 9999;
+  color: #fff;
+  font-size: clamp(0.9rem, 2.5vw, 1.6rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.6);
+}
+
+#info > div { margin-bottom: 1.2rem; }
+
+@media (max-width: 800px) {
+  .layer-1 { width: 22vw; height: 22vw; left: 6vw; top: 6vh; }
+  .layer-2 { width: 30vw; height: 30vw; right: 8vw; top: 18vh; }
+  .layer-3 { width: 26vw; height: 26vw; left: 36vw; top: 42vh; }
+  .layer-4 { width: 36vw; height: 36vw; left: 52vw; top: 54vh; }
+}
+
+@media (max-width: 420px) {
+  #info { left: 1rem; top: 1rem; font-size: 0.95rem; }
+}
+
+
+.debug-center {
+  position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin-left: -4px; margin-top: -4px; background: rgba(255,255,255,0.6); border-radius: 50%; z-index: 999;
+}
